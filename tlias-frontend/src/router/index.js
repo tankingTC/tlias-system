@@ -4,7 +4,7 @@
  * 1. 定义所有页面路由（登录、仪表盘、各管理模块）
  * 2. 路由守卫：未登录自动跳转登录页，已登录访问登录页自动跳首页
  */
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 
 /**
  * 路由表配置
@@ -38,8 +38,12 @@ const routes = [
   }
 ]
 
+const history = import.meta.env.BASE_URL === '/'
+  ? createWebHistory()
+  : createWebHashHistory(import.meta.env.BASE_URL)
+
 const router = createRouter({
-  history: createWebHistory(), // 使用 HTML5 History 模式（无 # 号）
+  history,
   routes
 })
 
