@@ -28,7 +28,7 @@ jobs:
           cache: npm
           cache-dependency-path: tlias-frontend/package-lock.json
       - uses: actions/configure-pages@v5
-      - run: npm ci
+      - run: npm ci --registry=https://registry.npmjs.org --replace-registry-host=always
         working-directory: tlias-frontend
       - run: npm run build
         working-directory: tlias-frontend
